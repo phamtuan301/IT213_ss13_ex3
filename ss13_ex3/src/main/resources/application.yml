@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: ss13-ex3
+  
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:sk-test-key}
+      chat:
+        options:
+          model: gpt-4
+          temperature: 0.7
+
+logging:
+  level:
+    com.example.ss13ex3: DEBUG
+    org.springframework.ai: DEBUG
+    org.springframework.ai.mcp: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/application.log
